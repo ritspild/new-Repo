@@ -1,0 +1,236 @@
+﻿<Window x:Class="DentalClinic.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DentaCare Clinic"
+        WindowStartupLocation="CenterScreen"
+        Width="1400" Height="820"
+        Background="#F3F7F7"
+        WindowStyle="None" 
+        WindowState="Maximized" 
+        ResizeMode="NoResize">
+
+    <!-- ===== Window Resources (styles) ===== -->
+    <Window.Resources>
+
+        <!-- Sidebar Menu Buttons (RadioButton styled as Toggle) -->
+        <Style x:Key="MenuButton" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0 5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <!-- Make it look like a button -->
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="10">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <!-- Hover -->
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#006B6B"/>
+                </Trigger>
+
+                <!-- Selected -->
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Background" Value="#009B9B"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Dashboard Cards -->
+        <Style x:Key="StatCard" TargetType="Border">
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderBrush" Value="#DDE7E8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Icon Background -->
+        <Style x:Key="IconBox" TargetType="Border">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Background" Value="#DFF5F4"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0 0 0 10"/>
+        </Style>
+
+    </Window.Resources>
+
+
+    <!-- ===== Layout ===== -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= SIDEBAR ================= -->
+        <Border Background="#064B46" Grid.Column="0">
+            <StackPanel Margin="20" VerticalAlignment="Top">
+
+                <StackPanel Orientation="Horizontal" Margin="0 20 0 40">
+                    <Border Width="40" Height="40" CornerRadius="10" Background="White">
+                        <Image Source="Images/tooth.png" Stretch="Uniform" Margin="5"/>
+                    </Border>
+                    <StackPanel Margin="10 0 0 0">
+                        <TextBlock Text="DentaCare Clinic" Foreground="White"
+                                   FontSize="16" FontWeight="Bold"/>
+                        <TextBlock Text="Management System" Foreground="White" Opacity="0.7"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Menu Buttons (RadioButtons with same GroupName) -->
+                <RadioButton Style="{StaticResource MenuButton}" Content="Dashboard" GroupName="MenuGroup" IsChecked="True"/>
+                <RadioButton Style="{StaticResource MenuButton}" Content="Appointments" GroupName="MenuGroup"/>
+                <RadioButton Style="{StaticResource MenuButton}" Content="Patients" GroupName="MenuGroup"/>
+                <RadioButton Style="{StaticResource MenuButton}" Content="Dentists &amp; Staff" GroupName="MenuGroup"/>
+                <RadioButton Style="{StaticResource MenuButton}" Content="Services" GroupName="MenuGroup"/>
+                <RadioButton Style="{StaticResource MenuButton}" Content="Billing" GroupName="MenuGroup"/>
+                <RadioButton Style="{StaticResource MenuButton}" Content="Notifications" GroupName="MenuGroup"/>
+                <RadioButton Style="{StaticResource MenuButton}" Content="Inventory" GroupName="MenuGroup"/>
+                <RadioButton Style="{StaticResource MenuButton}" Content="Reports" GroupName="MenuGroup"/>
+                <RadioButton Style="{StaticResource MenuButton}" Content="Settings" GroupName="MenuGroup" Click="SettingButton_Click"/>
+
+            </StackPanel>
+        </Border>
+
+
+        <!-- ================= CONTENT AREA ================= -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+
+            <StackPanel Margin="40">
+
+                <!-- TOP BAR -->
+                <DockPanel Margin="0 0 0 20" LastChildFill="True">
+
+                    <!-- Search Bar -->
+                    <Grid Width="450" Height="38" DockPanel.Dock="Left">
+                        <Border CornerRadius="20" Background="White"/>
+                        <TextBox x:Name="SearchBox"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Margin="16,0"
+                                 VerticalContentAlignment="Center"
+                                 FontSize="14"/>
+                        <TextBlock Text="Search patients, appointments, services..."
+                                   Margin="20,0"
+                                   VerticalAlignment="Center"
+                                   Foreground="#888"
+                                   IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+
+                        <!-- Bell icon -->
+                        <Border Background="#E3F4F4" CornerRadius="50"
+                                Width="38" Height="38" Margin="0 0 20 0">
+                            <Image Source="Images/bell.png" Stretch="Uniform" Margin="8"/>
+                        </Border>
+
+                        <!-- User icon -->
+                        <Border Background="#E3F4F4" CornerRadius="50"
+                                Width="38" Height="38">
+                            <Image Source="Images/user.png" Stretch="Uniform" Margin="8"/>
+                        </Border>
+
+                        <TextBlock Text="Dr. Admin" FontSize="16" Margin="10 0 0 0"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- HEADER -->
+                <TextBlock Text="Dashboard" FontSize="30" FontWeight="Bold"/>
+                <TextBlock Text="Welcome back! Here’s what’s happening today."
+                           Margin="0 5 0 30" FontSize="15" Foreground="#555"/>
+
+                <!-- STAT CARDS -->
+                <UniformGrid Columns="2" Rows="2" Margin="0 0 0 20">
+
+                    <!-- Card 1 -->
+                    <Border Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <Border Style="{StaticResource IconBox}">
+                                <Image Source="/Images/appointment.png" Width="26" Height="26" Margin="10"/>
+                            </Border>
+                            <TextBlock Text="Total Appointments Today" FontSize="14" Foreground="#555"/>
+                            <TextBlock Text="24" FontSize="32" FontWeight="Bold" Margin="0 5 0 0"/>
+                            <TextBlock Text="↑ 12%" Foreground="#0A8A3A" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card 2 -->
+                    <Border Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <Border Style="{StaticResource IconBox}">
+                                <Image Source="Images/patient.png" Width="26" Height="26" Margin="10"/>
+                            </Border>
+                            <TextBlock Text="Total Patients" FontSize="14" Foreground="#555"/>
+                            <TextBlock Text="1,284" FontSize="32" FontWeight="Bold" Margin="0 5 0 0"/>
+                            <TextBlock Text="↑ 8%" Foreground="#0A8A3A" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card 3 -->
+                    <Border Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <Border Style="{StaticResource IconBox}">
+                                <Image Source="Images/doctoravailable.png" Width="26" Height="26" Margin="10"/>
+                            </Border>
+                            <TextBlock Text="Available Dentists" FontSize="14" Foreground="#555"/>
+                            <TextBlock Text="3/4" FontSize="32" FontWeight="Bold" Margin="0 5 0 0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card 4 -->
+                    <Border Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <Border Style="{StaticResource IconBox}">
+                                <Image Source="Images/user.png" Width="26" Height="26" Margin="10"/>
+                            </Border>
+                            <TextBlock Text="Income Today" FontSize="14" Foreground="#555"/>
+                            <TextBlock Text="$4,850" FontSize="32" FontWeight="Bold" Margin="0 5 0 0"/>
+                            <TextBlock Text="↑ 15%" Foreground="#0A8A3A" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+
+                </UniformGrid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
